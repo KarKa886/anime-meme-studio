@@ -1,0 +1,46 @@
+# ====== Environment & Secrets ======
+.env
+.env.local
+.env.*.local
+
+# ====== Python ======
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# ====== Node / Frontend ======
+frontend/node_modules/
+frontend/dist/
+
+# ====== Models (large binary files, download separately) ======
+models/
+!models/.gitkeep
+
+# ====== Generated Output ======
+static/output/*
+!static/output/.gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
+
+# ====== IDE ======
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ====== OS ======
+.DS_Store
+Thumbs.db
+
+# ====== Claude Code ======
+.claude/
+
+# ====== Docker (optional, keep as reference) ======
+# Uncomment to ignore:
+# Dockerfile
+# docker-compose.yml
+# .dockerignore

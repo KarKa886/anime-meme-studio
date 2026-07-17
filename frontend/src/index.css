@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  width: 100%; min-height: 100vh;
+  font-family: "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  background: #0a0a0f; color: #e2e8f0; overflow-x: hidden;
+}
+
+/* Glassmorphism */
+.glass-strong {
+  background: rgba(15, 15, 25, 0.55);
+  backdrop-filter: blur(60px);
+  -webkit-backdrop-filter: blur(60px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Neon glow */
+.neon-ring {
+  box-shadow:
+    0 0 30px rgba(139, 92, 246, 0.3),
+    0 0 60px rgba(236, 72, 153, 0.15),
+    0 0 120px rgba(139, 92, 246, 0.1),
+    inset 0 0 30px rgba(139, 92, 246, 0.05);
+}
+
+/* Shimmer button */
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: ""; position: absolute; top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: linear-gradient(115deg,
+    transparent 0%, rgba(255,255,255,0.08) 30%, rgba(236,72,153,0.15) 50%, rgba(139,92,246,0.15) 70%, transparent 100%);
+  transform: translateX(-100%);
+  animation: shimmer 3s linear infinite;
+}
+@keyframes shimmer {
+  0% { transform: translateX(-100%) rotate(0deg); }
+  100% { transform: translateX(100%) rotate(0deg); }
+}
+
+/* Drag & drop */
+.drop-zone { transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1.2); }
+.drop-zone.drag-over {
+  border-color: rgba(139,92,246,0.8) !important;
+  background: rgba(139,92,246,0.08) !important;
+  transform: scale(1.02);
+  box-shadow: 0 0 40px rgba(139,92,246,0.25), inset 0 0 40px rgba(139,92,246,0.05);
+}
+
+/* Background animations */
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1);   opacity: 0.6; }
+  50%      { transform: scale(1.2); opacity: 1; }
+}
+@keyframes sakuraFall {
+  0%   { transform: translateY(-10vh) rotate(0deg) translateX(0px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(110vh) rotate(720deg) translateX(80px); opacity: 0; }
+}
+
+/* Reveal */
+@keyframes revealUp {
+  0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.reveal { animation: revealUp 0.6s cubic-bezier(0.25,0.8,0.25,1.2) forwards; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(139,92,246,0.3); border-radius: 3px; }

@@ -1,0 +1,47 @@
+# AnimeMemeStudio — Docker Compose 部署
+#
+# 启动: docker compose up -d
+# 停止: docker compose down
+# 日志: docker compose logs -f
+
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: anime-meme-studio
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - LLM_PROVIDER=${LLM_PROVIDER:-none}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      - DEBUG=${DEBUG:-true}
+    volumes:
+      # 模型文件持久化（避免每次重启重新下载）
+      - ./models:/app/models
+      # 输出文件持久化
+      - ./static/output:/app/static/output
+      # 上传文件持久化
+      - ./static/uploads:/app/static/uploads
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # 可选：Redis（未来用于分布式限流 / 任务队列）
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: anime-meme-redis
+  #   ports:
+  #     - "6379:6379"
+  #   volumes:
+  #     - redis_data:/data
+  #   restart: unless-stopped
+
+# volumes:
+#   redis_data:
